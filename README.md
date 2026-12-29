@@ -59,5 +59,5 @@ The full technical report (`Maze Runner Training a Q-Learning Agent.pdf`) detail
 
 * **Baseline (`alpha=0.5`, `gamma=0.99`, `decay=0.999`):** Converged to the optimal 84-step path on 5/5 seeds in $64 \pm 4$ episodes.
 * **Learning rate & discount:** Higher $\alpha$ converged faster in this deterministic grid ($56 \pm 4$ episodes at $\alpha=1.0$ vs. $638 \pm 23$ at $\alpha=0.05$). $\gamma=0.5$ failed to converge ($0/5$) because the goal reward vanished over an 84-step horizon.
-* **Reward & initialization:** The `-1` step penalty and zero-initialized Q-table (optimistic initialization) drove fast exploration; sparse rewards (`0/+100`) or `Q_init = -100` slowed convergence to $436 \pm 84$ episodes, while adding Manhattan distance shaping accelerated it to $40 \pm 0$ episodes.
+* **Reward & initialization:** The `-1` step penalty and zero-initialized Q-table (optimistic initialization) drove fast exploration; sparse rewards (`0/+100`) or `Q_init = -100` slowed convergence to $436 \pm 84$ episodes.
 * **Generalization:** Because the Q-table is indexed by `(row, col)` without local wall features, a table trained on one 25x25 maze achieved `0/5` transfer on an unseen 25x25 layout.
